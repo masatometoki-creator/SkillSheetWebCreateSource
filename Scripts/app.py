@@ -118,27 +118,22 @@ def show_login_page():
     st.markdown(
         """
         <style>
-        .login-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 80vh;
+        /* Streamlit既定のヘッダー・上部余白を詰める */
+        header[data-testid="stHeader"],
+        .stAppHeader {
+            display: none !important;
         }
-        .login-box {
-            background: linear-gradient(120deg, #e3f2fd 80%, #bbdefb 100%);
-            border-radius: 1.5rem;
-            box-shadow: 0 4px 20px rgba(25, 118, 210, 0.15);
-            padding: 3rem 4rem;
-            border: 2px solid #1976d2;
-            max-width: 450px;
-            width: 100%;
+        [data-testid="stAppViewContainer"] .main .block-container {
+            padding-top: 1.2rem !important;
+            padding-bottom: 1.5rem !important;
+            max-width: 480px;
         }
         .login-title {
             color: #1976d2;
             font-weight: bold;
             font-size: 2rem;
             text-align: center;
-            margin-bottom: 2rem;
+            margin: 0 0 0.8rem 0;
             letter-spacing: 0.05em;
         }
         .login-input {
@@ -162,8 +157,6 @@ def show_login_page():
         unsafe_allow_html=True
     )
     
-    st.markdown('<div class="login-container">', unsafe_allow_html=True)
-    st.markdown('<div class="login-box">', unsafe_allow_html=True)
     st.markdown('<div class="login-title">🔐 ログイン</div>', unsafe_allow_html=True)
     
     if st.session_state.login_error:
@@ -190,9 +183,6 @@ def show_login_page():
             else:
                 st.session_state.login_error = True
                 st.rerun()
-    
-    st.markdown('</div>', unsafe_allow_html=True)
-    st.markdown('</div>', unsafe_allow_html=True)
 
 # ログアウト機能
 def logout():
